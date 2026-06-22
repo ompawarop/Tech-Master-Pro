@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-bolt"></i>
+            <h2>TaskMaster Pro</h2>
+        </div>
+
+        <ul class="menu">
+            <li class="active" data-filter="all">
+                <i class="fa-solid fa-list"></i>
+                All Tasks
+                <span id="allCount">0</span>
+            </li>
+
+            <li data-filter="today">
+                <i class="fa-solid fa-calendar-day"></i>
+                Due Today
+                <span id="todayCount">0</span>
+            </li>
+
+            <li data-filter="high">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                High Priority
+                <span id="highCount">0</span>
+            </li>
+
+            <li data-filter="completed">
+                <i class="fa-solid fa-circle-check"></i>
+                Completed
+                <span id="completedCount">0</span>
+            </li>
+        </ul>
+
+        <div class="views">
+            <h3>Views</h3>
+
+            <button class="view-btn active" data-view="list">
+                <i class="fa-solid fa-list-check"></i>
+                List View
+            </button>
+
+            <button class="view-btn" data-view="calendar">
+                <i class="fa-solid fa-calendar-days"></i>
+                Calendar View
+            </button>
+        </div>
+
+        <div class="categories">
+            <h3>Categories</h3>
+
+            <button class="category-btn" data-category="Work">💼 Work</button>
+            <button class="category-btn" data-category="Personal">🏠 Personal</button>
+            <button class="category-btn" data-category="Health">❤️ Health</button>
+            <button class="category-btn" data-category="Learning">📚 Learning</button>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="header">
+            <div>
+                <h1 id="greeting">Good Evening 👋</h1>
+                <p id="currentDate"></p>
+            </div>
+
+            <div class="header-actions">
+                <input type="text" id="searchInput" placeholder="Search tasks...">
+
+                <button id="addTaskBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    New Task
+                </button>
+            </div>
+        </header>
+
+        <section class="stats" id="statsSection">
+            <div class="card stat-card">
+                <h3>Total Tasks</h3>
+                <h2 id="totalTasks">0</h2>
+            </div>
+
+            <div class="card stat-card">
+                <h3>Completed</h3>
+                <h2 id="doneTasks">0</h2>
+            </div>
+
+            <div class="card stat-card">
+                <h3>Pending</h3>
+                <h2 id="pendingTasks">0</h2>
+            </div>
+
+            <div class="card stat-card">
+                <h3>Overdue</h3>
+                <h2 id="overdueTasks">0</h2>
+            </div>
+        </section>
+
+        <section class="progress-section card" id="progressSection">
+            <div class="progress-header">
+                <h3>Today's Progress</h3>
+                <span id="progressPercent">0%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+        </section>
+
+        <section class="toolbar" id="toolbarSection">
+            <select id="sortSelect">
+                <option value="created">Sort by Date Added</option>
+                <option value="dueDate">Sort by Due Date</option>
+                <option value="priority">Sort by Priority</option>
+            </select>
+        </section>
+
+        <section id="taskContainer" class="task-container"></section>
+
+        <section id="calendarView" class="calendar-view">
+            <div class="calendar-toolbar">
+                <button class="calendar-nav-btn" id="calendarPrev">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <h2 id="calendarMonthLabel">Calendar</h2>
+
+                <button class="calendar-nav-btn" id="calendarNext">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+                <button id="calendarTodayBtn">Today</button>
+            </div>
+
+            <div class="calendar-weekdays">
+                <span>Sun</span>
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid"></div>
+        </section>
+
+        <section class="analytics" id="analyticsSection">
+            <div class="card analytics-card">
+                <h3>🏆 Most Productive Day</h3>
+                <p id="bestDay">No Data</p>
+            </div>
+
+            <div class="card analytics-card">
+                <h3>📉 Least Productive Day</h3>
+                <p id="worstDay">No Data</p>
+            </div>
+
+            <div class="card analytics-card">
+                <h3>🔥 Current Streak</h3>
+                <p id="streakCount">0 Days</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Add Task</h2>
+
+            <input type="text" id="taskTitle" placeholder="Task Title">
+            <textarea id="taskDescription" placeholder="Task Description"></textarea>
+
+            <select id="taskCategory">
+                <option>Work</option>
+                <option>Personal</option>
+                <option>Health</option>
+                <option>Learning</option>
+            </select>
+
+            <select id="taskPriority">
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+            </select>
+
+            <input type="date" id="taskDueDate">
+
+            <div class="modal-buttons">
+                <button id="saveTaskBtn">Save Task</button>
+                <button id="closeModalBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="day-detail-overlay" id="dayDetailOverlay">
+        <div class="day-detail-panel">
+            <div class="day-detail-header">
+                <h3 id="dayDetailTitle">Tasks</h3>
+
+                <button id="closeDayDetailBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="day-detail-body" id="dayDetailBody"></div>
+
+            <div class="day-detail-footer">
+                <button id="addTaskForDayBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Task For This Day
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
